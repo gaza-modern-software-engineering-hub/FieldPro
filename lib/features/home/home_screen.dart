@@ -1,3 +1,4 @@
+import 'package:fieldpro/features/forms/links_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../core/app_colors.dart';
@@ -11,6 +12,7 @@ import '../audio_report/audio_report_screen.dart';
 import '../reports/reports_screen.dart';
 import '../visits/visits_screen.dart';
 import '../settings/settings_screen.dart';
+import '../visits/alerts_banner.dart';
 
 class _Service {
   final String title;
@@ -24,6 +26,7 @@ const _services = <_Service>[
   _Service('التقرير الصوتي', 'تسجيل ميداني وتلخيص AI', Icons.mic_rounded),
   _Service('الزيارات', 'سجل الزيارات الميدانية المشترك',
       Icons.assignment_turned_in_rounded),
+  _Service('النماذج', 'نماذج جمع بيانات (XLSForm)', Icons.dynamic_form_rounded),
   _Service('الاستبيانات', 'تصوير وتحويل إلى Excel', Icons.fact_check_rounded),
   _Service('التقارير', 'تقارير احترافية جاهزة', Icons.description_rounded),
   _Service('المسح الضوئي', 'تحويل الأوراق إلى PDF', Icons.document_scanner_rounded),
@@ -164,6 +167,8 @@ class _HomeScreenState extends State<HomeScreen> {
         return const AudioReportScreen();
       case 'الزيارات':
         return const VisitsScreen();
+      case 'النماذج':
+        return const LinksScreen();
       default:
         return ComingSoonScreen(title: title);
     }
@@ -234,6 +239,7 @@ class _HomeScreenState extends State<HomeScreen> {
         body: Column(
           children: [
             _header(),
+            AlertsBanner(key: UniqueKey()),
             Expanded(
               child: GridView.builder(
                 padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
